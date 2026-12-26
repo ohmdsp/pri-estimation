@@ -23,6 +23,12 @@ and looks for the peak. Missing detections do not lower the peak.
 | `demo_strays.m` | The two sub-harmonic checks with stray detections |
 | `demo_reliability.m` | PRI error as more pulses are missed |
 | `demo_multi.m` | Five hoppers at once, including the false peaks |
+| `find_hoppers.m` | Finds the channel spacings of several hoppers, without knowing how many |
+| `pair_score.m` | Finds candidate spacings from pairs of bursts (PRI transform) |
+| `fit_hopper.m` | Refines a candidate with R and checks that its channels are occupied |
+| `count_near.m`, `top_peaks.m` | Helper functions |
+| `demo_hoppers.m` | `find_hoppers` on the same five hoppers as `demo_multi.m` |
+| `trials_hoppers.m` | Random tests, for example `trials_hoppers(5, 2500, 10e3, 201:250)` |
 
 Run any demo from this folder, for example `octave --no-gui demo_pri.m`. Plots are
 saved in `figures/`.
@@ -31,5 +37,15 @@ saved in `figures/`.
 
 - The PRI must be constant. Staggered or jittered PRI patterns are not handled.
 - `estimate_spacing` assumes one emitter. With several, sub-harmonics from
-  different emitters can overlap and form the strongest peak. `demo_multi.m`
-  shows this. It does not solve it.
+  different emitters can overlap and form the strongest peak, as `demo_multi.m`
+  shows. Use `find_hoppers` instead.
+- `find_hoppers` needs a rough value for the frequency measurement noise. It
+  assumes the hoppers have different spacings, and it is less reliable when each
+  channel is visited only a few times.
+- `find_hoppers` is for channel spacing. It has not been tested on arrival times.
+
+## Background
+
+The score R was proposed for period estimation by Fogel and Gavish (ICASSP 1988).
+The pair score is the PRI transform of Nishiguchi and Kobayashi (IEEE Trans. AES,
+2000), applied here to burst frequencies. The paper has the full references.
