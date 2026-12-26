@@ -49,3 +49,14 @@ saved in `figures/`.
 The score R was proposed for period estimation by Fogel and Gavish (ICASSP 1988).
 The pair score is the PRI transform of Nishiguchi and Kobayashi (IEEE Trans. AES,
 2000), applied here to burst frequencies. The paper has the full references.
+
+## License and credit
+
+The code is free to use under the [MIT License](LICENSE). Keep the copyright
+notice if you copy or adapt it. The license covers the code. The paper is
+copyright David Ohm.
+
+If this work helps with a paper, report or product, please cite it:
+
+> D. Ohm, "Estimation of PRI and Channel Spacing in Frequency Hopping Spread
+> Spectrum Signals," 2026. https://github.com/ohmdsp/pri-estimation
