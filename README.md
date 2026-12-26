@@ -4,6 +4,9 @@ MATLAB/Octave code that estimates the pulse repetition interval (PRI) of a pulse
 train, or the channel spacing of a frequency hopper, when many detections are
 missing. All data is simulated. No toolboxes are needed.
 
+The paper with the theory and results is
+[Estimation of PRI and Channel Spacing in Frequency Hopping Spread Spectrum Signals](Estimation_of_PRI_and_Channel_Spacing_in_Frequency_Hopping_Spread_Spectrum_Signals.pdf).
+
 For each candidate spacing `D`, the code computes `R = |mean(exp(j*2*pi*x/D))|`
 and looks for the peak. Missing detections do not lower the peak.
 
